@@ -220,7 +220,7 @@ if [ -f "CMakeCache.txt" ]; then
   BUILD_CONFIGURATION="$(grep --max-count=1 CMAKE_BUILD_TYPE CMakeCache.txt \
                          | cut  --delimiter='=' --fields=2)";
 
-  TSAN_CONFIG_VALUE="$(grep --max-count=1 RECKON_USE_THREAD_SANITIZER CMakeCache.txt \
+  TSAN_CONFIG_VALUE="$(grep --max-count=1 ${{VAR_PROJECT_NAME_UPPER}}_USE_THREAD_SANITIZER CMakeCache.txt \
                          | cut  --delimiter='=' --fields=2)";
 
   if [[ "$TSAN_CONFIG_VALUE" == "ON" ]]; then

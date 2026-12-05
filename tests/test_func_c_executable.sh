@@ -46,6 +46,10 @@ function test_functionality_result() {
   files+=(".docker/controls.sh");
   files+=(".docker/Dockerfile-build");
   files+=(".docker/entrypoint.sh");
+  files+=(".vscode/c_cpp_properties.json");
+  files+=(".vscode/launch.json");
+  files+=(".vscode/settings.json");
+  files+=(".vscode/tasks.json");
   files+=("docs/Doxyfile");
   files+=("docs/header.html");
   files+=("docs/page_main.md");
@@ -54,9 +58,10 @@ function test_functionality_result() {
   dirs+=("src/main/res");
   dirs+=("src/main/tests/res");
   dirs+=(".docker");
+  dirs+=(".vscode");
   dirs+=("docs");
 
-  assert_files_exist "${files[@]}"  &&
+  assert_files_exist "${files[@]}" &&
   assert_dirs_exist "${dirs[@]}";
   return $?;
 }

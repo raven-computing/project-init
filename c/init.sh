@@ -25,6 +25,7 @@
 # VAR_C_VERSION: The version number of the C standard to be used, e.g. '99'
 # VAR_C_VERSION_LABEL: The version label of the C standard to be 
 #                      used, e.g. 'C99'
+# VAR_C_VERSION_LOWER: The lower-case C standard identifier, e.g. 'c99'
 # VAR_ARTIFACT_BINARY_NAME: The name of the binary file to
 #                           be produced by the project
 # VAR_ARTIFACT_BINARY_NAME_UPPER: The name of the binary file to be produced
@@ -36,6 +37,7 @@
 function process_files_lvl_1() {
   replace_var "C_VERSION"                  "$var_c_version";
   replace_var "C_VERSION_LABEL"            "$var_c_version_label";
+  replace_var "C_VERSION_LOWER"            "$var_c_version_lower";
   replace_var "ARTIFACT_BINARY_NAME"       "$var_artifact_binary_name";
   replace_var "ARTIFACT_BINARY_NAME_UPPER" "$var_artifact_binary_name_upper";
 
@@ -69,6 +71,7 @@ function process_files_lvl_1() {
 # var_c_version       - The C version string. Is set by this function.
 # var_c_version_label - The C version label string.
 #                       Is set by this function.
+# var_c_version_lower - The lower-case C standard identifier. Is set by this function.
 #
 function form_c_version() {
   FORM_QUESTION_ID="c.version";
@@ -77,6 +80,8 @@ function form_c_version() {
   read_user_input_selection "${SUPPORTED_LANG_VERSIONS_LABELS[@]}";
   var_c_version=${SUPPORTED_LANG_VERSIONS_IDS[USER_INPUT_ENTERED_INDEX]};
   var_c_version_label=${SUPPORTED_LANG_VERSIONS_LABELS[USER_INPUT_ENTERED_INDEX]};
+  var_c_version_lower="${var_c_version%%/*}";
+  var_c_version_lower=$(echo "c${var_c_version_lower}" |tr '[:upper:]' '[:lower:]');
 }
 
 # [API function]

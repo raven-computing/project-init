@@ -10,6 +10,7 @@
 *.h
 *.java
 *.js
+*.json
 *.md
 *.py
 *.pyx

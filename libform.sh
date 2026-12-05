@@ -51,6 +51,9 @@ function _project_init_process_forms() {
   if [ -n "$var_project_integration_docker_enabled" ]; then
     _project_init_process_docker_integration;
   fi
+  if [ -n "$var_project_integration_vscode_enabled" ]; then
+    _project_init_process_vscode_integration;
+  fi
 }
 
 # Validation function for the project name form question.
@@ -415,6 +418,26 @@ function _project_init_process_docker_integration() {
   fi
 }
 
+# Processes the project source template files related to the VS Code integration.
+function _project_init_process_vscode_integration() {
+  if [[ "$var_project_integration_vscode_enabled" == "0" ]]; then
+    if directory_exists ".vscode"; then
+      remove_file ".vscode";
+    else
+      logW "Cannot remove: '.vscode'";
+      logW "The project VS Code integration was disabled but the project directory does not";
+      logW "have a '.vscode' directory in the root of the source tree.";
+      warning "VS Code integration was disabled but project had no '.vscode' directory";
+    fi
+  elif [[ "$var_project_integration_vscode_enabled" == "1" ]]; then
+    if ! directory_exists ".vscode"; then
+      logW "The project VS Code integration was enabled but the project directory does not";
+      logW "have a '.vscode' directory in the root of the source tree.";
+      warning "VS Code integration was enabled but could not find the '.vscode' directory";
+    fi
+  fi
+}
+
 # Processes the project source template 'docs' directory and replaces the
 # corresponding substitution variables for the project documentation integration.
 function _project_init_process_docs_integration() {
@@ -520,6 +543,44 @@ function form_docker_integration() {
     var_script_run_isolated_hint1="$VAR_FILE_VALUE";
   else
     var_project_integration_docker_enabled="0";
+  fi
+}
+
+# [API function]
+# Prompts the user to enter whether he wants VS Code integration.
+#
+# Enabling VS Code integration for a project means that project-specific editor
+# settings, tasks and debugging configurations are available when the project is
+# opened in Visual Studio Code. Integration with VS Code is always optional.
+#
+# This function will set the `var_project_integration_vscode_enabled` global variable
+# to either "1" or "0", depending on the user's choice. You may then handle this
+# information in one of your custom `process_files_lvl_*()` functions.
+#
+# The project source files responsible for the VS Code integration should
+# reside in a **'.vscode'** directory inside the project source root. If the user chooses
+# to disable VS Code integration for a project, then that directory is automatically
+# removed from the project during initialization.
+#
+# Since:
+# 1.10.0
+#
+# Globals:
+# FORM_QUESTION_ID                       - project.integration.vscode
+# var_project_integration_vscode_enabled - Indicates whether the user wants to enable
+#                                          VS Code integration for the project or not.
+#                                          Is set to "1" if integration should be enabled,
+#                                          otherwise it is set to "0". Is set by this function.
+#
+function form_vscode_integration() {
+  FORM_QUESTION_ID="project.integration.vscode";
+  logI "";
+  logI "Would you like to enable VS Code integration? (Y/n)";
+  read_user_input_yes_no true;
+  if [[ "$USER_INPUT_ENTERED_BOOL" == "true" ]]; then
+    var_project_integration_vscode_enabled="1";
+  else
+    var_project_integration_vscode_enabled="0";
   fi
 }
 
