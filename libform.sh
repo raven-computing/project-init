@@ -575,7 +575,7 @@ function form_docker_integration() {
 function form_vscode_integration() {
   FORM_QUESTION_ID="project.integration.vscode";
   logI "";
-  logI "Would you like to enable VS Code integration? (Y/n)";
+  logI "Would you like to enable Visual Studio Code integration? (Y/n)";
   read_user_input_yes_no true;
   if [[ "$USER_INPUT_ENTERED_BOOL" == "true" ]]; then
     var_project_integration_vscode_enabled="1";
