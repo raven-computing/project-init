@@ -1,0 +1,23 @@
+{
+  "cmake.configureArgs": [
+    "-D${{VAR_PROJECT_NAME_UPPER}}_BUILD_TESTS=ON",
+    "-D${{VAR_PROJECT_NAME_UPPER}}_IGNORE_WARNINGS=OFF",
+    "-D${{VAR_PROJECT_NAME_UPPER}}_OPTIMIZE_NATIVE=OFF",
+    "-D${{VAR_PROJECT_NAME_UPPER}}_USE_SANITIZERS=OFF",
+    "-D${{VAR_PROJECT_NAME_UPPER}}_USE_THREAD_SANITIZER=OFF",
+    "-D${{VAR_PROJECT_NAME_UPPER}}_BUILD_TEST_COVERAGE=OFF",
+    "-D${{VAR_PROJECT_NAME_UPPER}}_ENABLE_LTO=ON"
+  ],
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "cmake.revealLog": "error",
+  "cmake.ctest.debugLaunchTarget": "Debug ${{VAR_ARTIFACT_BINARY_NAME}} Tests",
+  "cmake.preRunCoverageTarget": "clean_coverage_data",
+  "cmake.postRunCoverageTarget": "collect_coverage_data",
+  "cmake.coverageInfoFiles": [
+    "${workspaceFolder}/build/cov/merged.info"
+  ],
+  "files.associations": {
+    "*.h": "c",
+    "*.hpp": "cpp"
+  }
+}

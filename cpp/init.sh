@@ -24,6 +24,7 @@
 #
 # VAR_CPP_VERSION: The version number of C++ to be used, e.g. '20'
 # VAR_CPP_VERSION_LABEL: The version label of C++ to be used, e.g. 'C++20'
+# VAR_CPP_VERSION_LOWER: The lower-case C++ standard identifier, e.g. 'c++20'
 # VAR_ARTIFACT_BINARY_NAME: The name of the binary file to
 #                           be produced by the project
 # VAR_ARTIFACT_BINARY_NAME_UPPER: The name of the binary file to be produced
@@ -43,6 +44,7 @@
 function process_files_lvl_1() {
   replace_var "CPP_VERSION"                "$var_cpp_version";
   replace_var "CPP_VERSION_LABEL"          "$var_cpp_version_label";
+  replace_var "CPP_VERSION_LOWER"          "$var_cpp_version_lower";
   replace_var "ARTIFACT_BINARY_NAME"       "$var_artifact_binary_name";
   replace_var "ARTIFACT_BINARY_NAME_UPPER" "$var_artifact_binary_name_upper";
   replace_var "NAMESPACE"                  "$var_namespace";
@@ -108,6 +110,8 @@ function _cpp_adjust_header_include_guard_names() {
 # var_cpp_version       - The C++ version string. Is set by this function.
 # var_cpp_version_label - The C++ version label string.
 #                         Is set by this function.
+# var_cpp_version_lower - The lower-case C++ standard identifier.
+#                         Is set by this function.
 #
 function form_cpp_version() {
   FORM_QUESTION_ID="cpp.version";
@@ -116,6 +120,7 @@ function form_cpp_version() {
   read_user_input_selection "${SUPPORTED_LANG_VERSIONS_LABELS[@]}";
   var_cpp_version=${SUPPORTED_LANG_VERSIONS_IDS[USER_INPUT_ENTERED_INDEX]};
   var_cpp_version_label=${SUPPORTED_LANG_VERSIONS_LABELS[USER_INPUT_ENTERED_INDEX]};
+  var_cpp_version_lower=$(echo "$var_cpp_version_label" |tr '[:upper:]' '[:lower:]');
 }
 
 # [API function]

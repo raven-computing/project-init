@@ -33,6 +33,8 @@ form_docs_integration;
 
 form_docker_integration;
 
+form_vscode_integration;
+
 # Project setup
 
 project_init_copy;
