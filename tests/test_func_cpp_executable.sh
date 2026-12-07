@@ -44,6 +44,10 @@ function test_functionality_result() {
   files+=(".docker/controls.sh");
   files+=(".docker/Dockerfile-build");
   files+=(".docker/entrypoint.sh");
+  files+=(".vscode/c_cpp_properties.json");
+  files+=(".vscode/launch.json");
+  files+=(".vscode/settings.json");
+  files+=(".vscode/tasks.json");
 
   local not_files=();
   not_files+=("docs/Doxyfile");
@@ -59,6 +63,7 @@ function test_functionality_result() {
   dirs+=("src/main/tests/unit/cpp/raven/mynsa/mynsb");
   dirs+=("src/main/tests/res");
   dirs+=(".docker");
+  dirs+=(".vscode");
 
   local not_dirs=();
   not_dirs+=("src/main/cpp/namespace");
