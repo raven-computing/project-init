@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2025 Raven Computing
+# Copyright (C) 2026 Raven Computing
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -426,11 +426,11 @@ else
 fi
 
 # Specify supported Python versions
-add_lang_version "3.10" "3.10";
 add_lang_version "3.11" "3.11";
 add_lang_version "3.12" "3.12";
 add_lang_version "3.13" "3.13";
 add_lang_version "3.14" "3.14";
+add_lang_version "3.15" "3.15";
 
 # Let the user choose a Python project type
 select_project_type "python" "Python";
