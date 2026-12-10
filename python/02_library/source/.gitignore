@@ -3,7 +3,6 @@ build/
 /build/
 .settings/
 .project
-.vscode
 
 # Byte code
 __pycache__/

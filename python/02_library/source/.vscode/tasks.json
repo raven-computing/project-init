@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "shell",
+      "label": "Build",
+      "command": "./build.sh",
+      "args": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "isDefault": true,
+        "kind": "build"
+      },
+      "detail": "Build ${{VAR_PROJECT_NAME}} distribution packages",
+      "problemMatcher": []
+    },
+    {
+      "type": "shell",
+      "label": "Test",
+      "command": "./test.sh",
+      "args": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "isDefault": true,
+        "kind": "test"
+      },
+      "detail": "Test ${{VAR_PROJECT_NAME}}",
+      "problemMatcher": []
+    },
+    {
+      "type": "shell",
+      "label": "Clean",
+      "command": "./build.sh",
+      "args": [
+        "--clean"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build"
+      },
+      "icon": {
+        "id": "clear-all"
+      },
+      "detail": "Clean the build output",
+      "problemMatcher": []
+    }
+  ]
+}
