@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2025 Raven Computing
+# Copyright (C) 2026 Raven Computing
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -42,6 +42,10 @@ function test_functionality_result() {
   files+=(".docker/controls.sh");
   files+=(".docker/Dockerfile-build");
   files+=(".docker/entrypoint.sh");
+  files+=(".vscode/c_cpp_properties.json");
+  files+=(".vscode/launch.json");
+  files+=(".vscode/settings.json");
+  files+=(".vscode/tasks.json");
   files+=("docs/Doxyfile");
   files+=("docs/page_main.md");
   files+=("docs/header.html");
@@ -56,6 +60,7 @@ function test_functionality_result() {
   dirs+=("src/main/tests/cpp/raven/myns");
   dirs+=("src/main/tests/resources");
   dirs+=(".docker");
+  dirs+=(".vscode");
   dirs+=("docs");
 
   local not_dirs=();

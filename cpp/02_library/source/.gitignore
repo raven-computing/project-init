@@ -3,6 +3,5 @@ build/
 /build/
 .settings/
 .project
-.vscode
 .cmakeprefixpath
 
