@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2024 Raven Computing
+# Copyright (C) 2026 Raven Computing
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -43,6 +43,9 @@ function test_functionality_result() {
   files+=("raven/__init__.py");
   files+=("tests/__init__.py");
   files+=("tests/test_string_comparator.py");
+  files+=(".vscode/launch.json");
+  files+=(".vscode/settings.json");
+  files+=(".vscode/tasks.json");
 
   local not_files=();
   not_files+=("docs/mkdocs.yaml");
@@ -50,6 +53,7 @@ function test_functionality_result() {
 
   local dirs=();
   dirs+=("raven");
+  dirs+=(".vscode");
 
   local not_dirs=();
   not_dirs+=("package");

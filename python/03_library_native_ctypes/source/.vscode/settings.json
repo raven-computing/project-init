@@ -1,0 +1,23 @@
+{
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}"
+  ],
+  "python.testing.unittestEnabled": true,
+  "python.testing.pytestEnabled": false,
+  "python.testing.unittestArgs": [
+    "--verbose",
+    "--top-level-directory",
+    "${workspaceFolder}",
+    "--start-directory",
+    "./tests",
+    "--pattern",
+    "test_*.py"
+  ],
+  "python.terminal.activateEnvironment": true,
+  "python.experiments.enabled": false,
+  "pylint.enabled": true,
+  "pylint.args": [
+    "--source-roots",
+    "${workspaceFolder}"
+  ]
+}
