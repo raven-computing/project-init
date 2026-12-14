@@ -44,7 +44,7 @@ function test_functionality_result() {
   files+=("src/main/tests/functionality/driver.sh");
   files+=("src/main/tests/functionality/test_app.sh");
   files+=(".docker/controls.sh");
-  files+=(".docker/Dockerfile-build");
+  files+=(".docker/Dockerfile-devel");
   files+=(".docker/entrypoint.sh");
   files+=(".vscode/c_cpp_properties.json");
   files+=(".vscode/launch.json");

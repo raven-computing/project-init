@@ -19,7 +19,7 @@
 *.xml
 CMakeLists.txt
 DESCRIPTION
-Dockerfile-build
+Dockerfile-devel
 Dockerfile-run
 Doxyfile
 docker-compose-test.yaml

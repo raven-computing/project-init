@@ -46,7 +46,7 @@ function test_functionality_result() {
   files+=("src/test/CMakeLists.txt");
   files+=("src/test/cpp/raven/mynsa/mynsb/StringComparatorTest.cpp");
   files+=(".docker/controls.sh");
-  files+=(".docker/Dockerfile-build");
+  files+=(".docker/Dockerfile-devel");
   files+=(".docker/entrypoint.sh");
   files+=("docs/mkdocs.yaml");
   files+=("docs/index.md");

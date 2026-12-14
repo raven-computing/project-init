@@ -36,7 +36,7 @@ function test_functionality_result() {
   files+=("src/test/java/raven/mynsa/mynsb/StringGeneratorTest.java");
   files+=("src/test/java/raven/mynsa/mynsb/LibTests.java");
   files+=(".docker/controls.sh");
-  files+=(".docker/Dockerfile-build");
+  files+=(".docker/Dockerfile-devel");
   files+=(".docker/entrypoint.sh");
   files+=("docs/mkdocs.yaml");
   files+=("docs/index.md");

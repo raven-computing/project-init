@@ -45,7 +45,7 @@ function test_functionality_result() {
   files+=("tests/__init__.py");
   files+=("tests/test_string_comparator.py");
   files+=(".docker/controls.sh");
-  files+=(".docker/Dockerfile-build");
+  files+=(".docker/Dockerfile-devel");
   files+=(".docker/entrypoint.sh");
   files+=(".vscode/launch.json");
   files+=(".vscode/settings.json");

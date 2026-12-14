@@ -35,7 +35,7 @@ function test_functionality_result() {
   files+=("tests/testthat.R");
   files+=("tests/testthat/test-example.R");
   files+=(".docker/controls.sh");
-  files+=(".docker/Dockerfile-build");
+  files+=(".docker/Dockerfile-devel");
   files+=(".docker/entrypoint.sh");
 
   local dirs=();

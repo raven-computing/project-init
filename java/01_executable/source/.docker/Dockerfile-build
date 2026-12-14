@@ -1,1 +1,0 @@
-${{INCLUDE:java/docker/Dockerfile-build}}

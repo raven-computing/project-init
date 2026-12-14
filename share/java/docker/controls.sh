@@ -13,9 +13,9 @@
 ###############################################################################
 
 # The Dockerfile to be used for creating images for isolated builds
-PROJECT_CONTAINER_BUILD_DOCKERFILE="Dockerfile-build";
+PROJECT_CONTAINER_BUILD_DOCKERFILE="Dockerfile-devel";
 # The name given to the image and container
-PROJECT_CONTAINER_BUILD_NAME="${{VAR_PROJECT_NAME_LOWER}}-build";
+PROJECT_CONTAINER_BUILD_NAME="${{VAR_PROJECT_NAME_LOWER}}-devel";
 # The version tag given to the image and container
 PROJECT_CONTAINER_BUILD_VERSION="0.1";
 

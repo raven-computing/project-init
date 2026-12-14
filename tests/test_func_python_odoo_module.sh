@@ -38,7 +38,7 @@ function test_functionality_result() {
   files+=("pyproject.toml");
   files+=("MANIFEST.in");
   files+=("requirements.txt");
-  files+=(".docker/Dockerfile-build");
+  files+=(".docker/Dockerfile-devel");
   files+=(".docker/etc/odoo.conf");
   files+=("the_test_module/__init__.py");
   files+=("the_test_module/__manifest__.py");
