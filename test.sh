@@ -15,6 +15,8 @@ If no arguments are given, the entire test suite is run in the previously mentio
 
 Options:
 
+  [--all]              Execute the entire test suite, with all checks and tests.
+
   [--check-bash]       Only check compatibility of the available Bash interpreter.
 
   [-c|--compatibility] Only perform compatibility tests for Bash and dependent commands.
@@ -49,6 +51,7 @@ EOS
 )
 
 # Arg flags
+ARG_ALL=false;
 ARG_CHECK_BASH=false;
 ARG_TEST_COMPAT=false;
 ARG_TEST_FUNCT=false;
@@ -80,6 +83,10 @@ for arg in "$@"; do
     exit 1;
   fi
   case $arg in
+    --all)
+    ARG_ALL=true;
+    shift
+    ;;
     --check-bash)
     ARG_CHECK_BASH=true;
     shift
@@ -151,7 +158,7 @@ run_bash_compat=true;
 run_compat=true;
 run_funct=true;
 
-if [[ $ARG_LINT == true ]]; then
+if [[ $ARG_ALL == true || $ARG_LINT == true ]]; then
   if ! command -v "shellcheck" &> /dev/null; then
     echo "Could not find command 'shellcheck'";
     echo "Please make sure that ShellCheck is correctly installed";
@@ -184,29 +191,33 @@ if [[ $ARG_LINT == true ]]; then
   if (( sc_status == 0 )); then
     echo "[OK] No issues found in source files";
   fi
-  exit $sc_status;
-fi
-
-if [[ $ARG_CHECK_BASH == true ]]; then
-  if [[ $ARG_TEST_COMPAT == true || $ARG_TEST_FUNCT == true ]]; then
-    echo "Argument '--check-bash' cannot be used with '-c' or '-f'";
-    exit 1;
+  if [[ $ARG_ALL == false || $sc_status != 0 ]]; then
+    exit $sc_status;
   fi
-  run_compat=false;
-  run_funct=false;
 fi
 
-if [[ $ARG_TEST_COMPAT == true ]]; then
+if [[ $ARG_ALL == false ]]; then
+  if [[ $ARG_CHECK_BASH == true ]]; then
+    if [[ $ARG_TEST_COMPAT == true || $ARG_TEST_FUNCT == true ]]; then
+      echo "Argument '--check-bash' cannot be used with '-c' or '-f'";
+      exit 1;
+    fi
+    run_compat=false;
+    run_funct=false;
+  fi
+
+  if [[ $ARG_TEST_COMPAT == true ]]; then
+    if [[ $ARG_TEST_FUNCT == true ]]; then
+      echo "Argument '-c' cannot be used with '-f'";
+      exit 1;
+    fi
+    run_funct=false;
+  fi
+
   if [[ $ARG_TEST_FUNCT == true ]]; then
-    echo "Argument '-c' cannot be used with '-f'";
-    exit 1;
+    run_bash_compat=false;
+    run_compat=false;
   fi
-  run_funct=false;
-fi
-
-if [[ $ARG_TEST_FUNCT == true ]]; then
-  run_bash_compat=false;
-  run_compat=false;
 fi
 
 test_result=0;
