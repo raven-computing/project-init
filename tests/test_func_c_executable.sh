@@ -50,6 +50,7 @@ function test_functionality_result() {
   files+=(".vscode/launch.json");
   files+=(".vscode/settings.json");
   files+=(".vscode/tasks.json");
+  files+=(".devcontainer/devcontainer.json");
   files+=("docs/Doxyfile");
   files+=("docs/header.html");
   files+=("docs/page_main.md");
@@ -59,6 +60,7 @@ function test_functionality_result() {
   dirs+=("src/main/tests/res");
   dirs+=(".docker");
   dirs+=(".vscode");
+  dirs+=(".devcontainer");
   dirs+=("docs");
 
   assert_files_exist "${files[@]}" &&

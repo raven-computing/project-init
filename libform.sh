@@ -54,6 +54,7 @@ function _project_init_process_forms() {
   if [ -n "$var_project_integration_vscode_enabled" ]; then
     _project_init_process_vscode_integration;
   fi
+  _project_init_process_devcontainer_integration;
 }
 
 # Validation function for the project name form question.
@@ -435,6 +436,39 @@ function _project_init_process_vscode_integration() {
       logW "have a '.vscode' directory in the root of the source tree.";
       warning "VS Code integration was enabled but could not find the '.vscode' directory";
     fi
+  fi
+}
+
+# Adds Dev Container support when both Docker and VS Code integration are enabled.
+function _project_init_process_devcontainer_integration() {
+  if [[ "$var_project_integration_docker_enabled" == "1" &&
+        "$var_project_integration_vscode_enabled" == "1" ]]; then
+    if directory_exists ".devcontainer"; then
+      return;
+    fi
+
+    local shared_resource="";
+    case "$var_project_lang" in
+      "C")
+        shared_resource="c/devcontainer";
+        ;;
+      "C++")
+        shared_resource="cpp/devcontainer";
+        ;;
+      "Python")
+        shared_resource="python/devcontainer";
+        ;;
+    esac
+
+    if [ -z "$shared_resource" ]; then
+      logW "Cannot add Dev Container integration.";
+      logW "No Dev Container template resource is available for ${var_project_lang}";
+      warning "Dev Container integration is unavailable for the selected project type";
+    elif ! copy_shared "$shared_resource" ".devcontainer"; then
+      warning "Could not add Dev Container integration";
+    fi
+  elif directory_exists ".devcontainer"; then
+    remove_file ".devcontainer";
   fi
 }
 

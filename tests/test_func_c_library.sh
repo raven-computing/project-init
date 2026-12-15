@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2025 Raven Computing
+# Copyright (C) 2026 Raven Computing
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -55,6 +55,7 @@ function test_functionality_result() {
 
   local not_dirs=();
   not_dirs+=(".docker");
+  not_dirs+=(".devcontainer");
 
   assert_files_exist "${files[@]}"  &&
   assert_dirs_exist "${dirs[@]}"    &&

@@ -1,0 +1,27 @@
+{
+  "name": "${{VAR_PROJECT_NAME}}",
+  "build": {
+    "dockerfile": "../.docker/Dockerfile-devel",
+    "context": "..",
+    "args": {
+      "UID": "${localEnv:A_DOCKER_CONTAINER_UID:0}",
+      "GID": "${localEnv:A_DOCKER_CONTAINER_GID:0}",
+      "DWORKDIR": "${localEnv:A_DOCKER_CONTAINER_WORKDIR:/root/${{VAR_PROJECT_NAME_LOWER}}}"
+    }
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=${localEnv:A_DOCKER_CONTAINER_WORKDIR:/root/${{VAR_PROJECT_NAME_LOWER}}},type=bind,consistency=cached",
+  "workspaceFolder": "${localEnv:A_DOCKER_CONTAINER_WORKDIR:/root/${{VAR_PROJECT_NAME_LOWER}}}",
+  "updateRemoteUserUID": false,
+  "overrideCommand": true,
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "ms-vscode.cpp-devtools",
+        "ms-vscode.cpptools-themes",
+        "ms-vscode.hexeditor"
+      ]
+    }
+  }
+}

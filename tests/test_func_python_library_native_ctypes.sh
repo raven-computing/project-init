@@ -58,6 +58,7 @@ function test_functionality_result() {
   local not_dirs=();
   not_dirs+=("package");
   not_dirs+=(".docker");
+  not_dirs+=(".devcontainer");
   not_dirs+=("docs");
 
   assert_files_exist "${files[@]}"         &&

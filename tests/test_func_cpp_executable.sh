@@ -48,6 +48,7 @@ function test_functionality_result() {
   files+=(".vscode/launch.json");
   files+=(".vscode/settings.json");
   files+=(".vscode/tasks.json");
+  files+=(".devcontainer/devcontainer.json");
 
   local not_files=();
   not_files+=("docs/Doxyfile");
@@ -64,6 +65,7 @@ function test_functionality_result() {
   dirs+=("src/main/tests/res");
   dirs+=(".docker");
   dirs+=(".vscode");
+  dirs+=(".devcontainer");
 
   local not_dirs=();
   not_dirs+=("src/main/cpp/namespace");

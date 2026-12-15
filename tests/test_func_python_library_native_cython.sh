@@ -50,6 +50,7 @@ function test_functionality_result() {
   files+=(".vscode/launch.json");
   files+=(".vscode/settings.json");
   files+=(".vscode/tasks.json");
+  files+=(".devcontainer/devcontainer.json");
   files+=("docs/mkdocs.yaml");
   files+=("docs/index.md");
 
@@ -60,6 +61,7 @@ function test_functionality_result() {
   dirs+=("raven");
   dirs+=(".docker");
   dirs+=(".vscode");
+  dirs+=(".devcontainer");
   dirs+=("docs");
 
   local not_dirs=();
