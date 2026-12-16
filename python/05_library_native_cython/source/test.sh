@@ -10,6 +10,8 @@ ${USAGE}
 
 Options:
 
+  [--all]           Execute the entire test suite and all automated checks.
+
   [--coverage]      Measure and report code coverage metrics for the test runs.
 ${{VAR_SCRIPT_TEST_ISOLATED_OPT}}
 ${{VAR_SCRIPT_TEST_LINT_HELP}}
@@ -24,6 +26,7 @@ EOS
 )
 
 # Arg flags
+ARG_ALL=false;
 ARG_COVERAGE=false;
 ${{VAR_SCRIPT_BUILD_ISOLATED_ARGFLAG}}
 ${{VAR_SCRIPT_TEST_LINT_ARG}}
@@ -37,6 +40,11 @@ ${{VAR_SCRIPT_BUILD_ISOLATED_ARGARRAY}}
 # Parse all arguments given to this script
 for arg in "$@"; do
   case $arg in
+    --all)
+    ARG_ALL=true;
+${{VAR_SCRIPT_BUILD_ISOLATED_ARGARRAY_ADD}}
+    shift
+    ;;
     --coverage)
     ARG_COVERAGE=true;
 ${{VAR_SCRIPT_BUILD_ISOLATED_ARGARRAY_ADD}}
@@ -80,6 +88,11 @@ fi
 PROJECT_VIRTUALENV_AUTO_ACTIVATE="0";
 if ! source "setup.sh"; then
   exit 1;
+fi
+
+if [[ $ARG_ALL == true ]]; then
+  ARG_LINT=true;
+  ARG_TYPE_CHECK=true;
 fi
 
 ${{VAR_SCRIPT_TEST_ISOLATED_MAIN}}

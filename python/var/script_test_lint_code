@@ -7,5 +7,8 @@ if [[ $ARG_LINT == true ]]; then
   fi
   logI "Performing static code analysis";
   pylint "${_PROJECT_SRC_PACKAGE_MAIN}";
-  exit 0;
+  lint_status=$?;
+  if (( lint_status != 0 )) || [[ $ARG_ALL == false ]]; then
+    exit $lint_status;
+  fi
 fi

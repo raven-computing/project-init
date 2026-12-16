@@ -7,5 +7,8 @@ if [[ $ARG_TYPE_CHECK == true ]]; then
   fi
   logI "Performing static type checking";
   pyright "${_PROJECT_SRC_PACKAGE_MAIN}";
-  exit $?;
+  type_check_status=$?;
+  if (( type_check_status != 0 )) || [[ $ARG_ALL == false ]]; then
+    exit $type_check_status;
+  fi
 fi
