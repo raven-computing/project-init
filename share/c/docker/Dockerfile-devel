@@ -18,6 +18,7 @@ ENV A_CMAKE_DEPENDENCY_NO_CACHE=1
 # APT dependencies
 RUN apt-get -y update && apt-get -y --no-install-recommends install \
  build-essential \
+ gdb \
  wget \
  git \
  ca-certificates \
