@@ -5,10 +5,14 @@ if [[ $ARG_DOCS == true ]]; then
   ${{VAR_SCRIPT_BUILD_ISOLATED_HINT1}}
     exit 1;
   fi
+  verbose_arg="";
+  if [[ ${ARG_VERBOSE:-false} == true ]]; then
+    verbose_arg="--verbose";
+  fi
   # See https://squidfunk.github.io/mkdocs-material/blog/2026/02/18/mkdocs-2.0
   export NO_MKDOCS_2_WARNING="1";
   logI "Building documentation";
-  mkdocs build --config-file "docs/mkdocs.yaml";
+  mkdocs build --config-file "docs/mkdocs.yaml" $verbose_arg;
   mkdocs_status=$?;
   if (( mkdocs_status != 0 )); then
     logE "Failed to build documentation";

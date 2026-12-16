@@ -18,6 +18,8 @@ ${{VAR_SCRIPT_BUILD_ISOLATED_OPT}}
 
   [--skip-tests]    Do not run unit tests.
 
+  [--verbose]       Enable verbose output. This will show additional information on the screen.
+
   [-?|--help]       Show this help message.
 EOS
 )
@@ -28,6 +30,7 @@ ${{VAR_SCRIPT_BUILD_DOCS_ARGFLAG}}
 ${{VAR_SCRIPT_BUILD_ISOLATED_ARGFLAG}}
 ARG_NO_VIRTUALENV=false;
 ARG_SKIP_TESTS=false;
+ARG_VERBOSE=false;
 ARG_SHOW_HELP=false;
 
 ${{VAR_SCRIPT_BUILD_ISOLATED_ARGARRAY}}
@@ -47,6 +50,11 @@ ${{VAR_SCRIPT_BUILD_ISOLATED_ARGPARSE}}
     ;;
     --skip-tests)
     ARG_SKIP_TESTS=true;
+${{VAR_SCRIPT_BUILD_ISOLATED_ARGARRAY_ADD}}
+    shift
+    ;;
+    --verbose)
+    ARG_VERBOSE=true;
 ${{VAR_SCRIPT_BUILD_ISOLATED_ARGARRAY_ADD}}
     shift
     ;;
@@ -115,8 +123,13 @@ if [[ $ARG_SKIP_TESTS == false ]]; then
   fi
 fi
 
+quiet_arg="";
+if [[ $ARG_VERBOSE == false ]]; then
+  quiet_arg="--quiet";
+fi
+
 logI "Building source and binary distribution packages";
-${_PYTHON_EXEC} -m build --outdir build/dist --no-isolation;
+${_PYTHON_EXEC} -m build $quiet_arg --outdir build/dist --no-isolation;
 if (( $? != 0 )); then
   logE "Failed to build distribution packages";
   exit 1;
