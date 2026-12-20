@@ -1,3 +1,22 @@
+#### 1.10.0
+* Added Visual Studio Code integration. [[Issue#121]](https://github.com/raven-computing/project-init/issues/121)
+* Added the form_vscode_integration() API function.
+* Added Dev Container support.
+* Added support for Python 3.15.
+* Added performance profiling support and related CMake utilities to C and C++ projects.
+* Added CMake utilities for native optimizations, output directories, and disabling compiler warnings.
+* Added support for native optimizations, link-time optimization, thread sanitizers, and threading by default in C and C++ project source templates.
+* Added --all option to project test scripts and --verbose option to Python build scripts.
+* Added license header templates for shell files.
+* Improved C and C++ project source templates.
+* Improved Docker development configurations.
+* Improved file cache predicate grouping and multi-type handling. [[PR#124]](https://github.com/raven-computing/project-init/pull/124)
+* Improved property parsing to preserve values containing delimiters.
+* Fixed variable file extension matching in header substitutions. [[Issue#122]](https://github.com/raven-computing/project-init/issues/122)
+* Removed support for Python 3.10.
+* Updated versions of default dependencies in project source templates.
+* See [full changelog](https://github.com/raven-computing/project-init/compare/v1.9.12...v1.10.0)
+
 #### 1.9.12
 * Minor internal improvements.
 * Updates to default dependencies in project source templates.
