@@ -1,4 +1,5 @@
 ${{VAR_COPYRIGHT_HEADER}}
+"""Entry point."""
 
 import sys
 
